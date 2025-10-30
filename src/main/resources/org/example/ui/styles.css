@@ -1,0 +1,262 @@
+/* --- Cài đặt chung --- */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #F0F2F5;
+}
+
+/* --- Biểu tượng SVG --- */
+.svg-path {
+    -fx-fill: #555555;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-fill 0.2s ease-in-out;
+}
+.button:hover .svg-path {
+    -fx-fill: #000000;
+}
+
+/* --- Thanh công cụ bên trái --- */
+.sidebar {
+    -fx-background-color: #0068FF;
+    -fx-pref-width: 60px;
+    -fx-padding: 10px 5px;
+}
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-pref-width: 50px;
+    -fx-pref-height: 50px;
+    -fx-background-radius: 10px;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-background-color 0.2s ease-in-out;
+}
+.sidebar-button .svg-path {
+    -fx-fill: white;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+.sidebar-button:hover {
+    -fx-background-color: #005AE0;
+}
+.sidebar-button.active {
+    -fx-background-color: #005AE0;
+}
+
+/* --- Khung danh bạ bên trái --- */
+.contact-list-pane {
+    -fx-background-color: #FFFFFF;
+}
+.search-bar-container {
+    -fx-padding: 10px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1px 0;
+}
+.search-bar {
+    -fx-background-color: #F0F2F5;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-width: 0;
+    -fx-padding: 5px 12px;
+}
+.contact-list-view {
+    -fx-background-color: #FFFFFF;
+}
+.contact-list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-background-color 0.15s ease-in-out;
+}
+.contact-list-view .list-cell:filled:selected,
+.contact-list-view .list-cell:filled:selected:hover {
+    -fx-background-color: #E5F0FF;
+}
+.contact-list-view .list-cell:filled:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+/* --- CSS cho nội dung của ListCell (từ Java) --- */
+.contact-cell {
+    -fx-padding: 10px 15px;
+    -fx-alignment: CENTER_LEFT;
+}
+.contact-cell-info {
+    -fx-spacing: 2px;
+}
+.contact-cell-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #000000;
+}
+.contact-cell-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}
+.contact-cell-meta {
+    -fx-alignment: TOP_RIGHT;
+    -fx-spacing: 5px;
+}
+.contact-cell-time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+}
+.contact-cell-unread {
+    -fx-background-color: #FE3B3B;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 2px 6px;
+    -fx-background-radius: 10px;
+}
+
+/* NÂNG CẤP: Style cho chấm online */
+.online-indicator {
+    -fx-fill: #45D624; /* Màu xanh lá cây */
+    -fx-stroke: white; /* Viền trắng */
+    -fx-stroke-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 3, 0.1, 1, 1);
+}
+
+
+/* --- Khung chat bên phải --- */
+.chat-area-pane {
+    -fx-background-color: #EFEFEF;
+}
+.chat-header {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 10px 15px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1px 0;
+}
+.chat-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.chat-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+}
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-background-color 0.2s ease-in-out;
+}
+.icon-button .svg-path {
+    -fx-scale-x: 0.9;
+    -fx-scale-y: 0.9;
+}
+.icon-button:hover {
+    -fx-background-color: #F0F0F0;
+}
+
+/* --- Nơi chứa bong bóng chat --- */
+.chat-scroll-pane {
+    -fx-background-color: transparent;
+}
+.chat-pane {
+    -fx-background-color: #EFEFEF;
+}
+.chat-date-separator {
+    -fx-alignment: CENTER;
+    -fx-padding: 10px 0;
+}
+.chat-date-separator .label {
+    -fx-background-color: #DDE0E3;
+    -fx-text-fill: #65676B;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 10px;
+}
+
+/* --- Bong bóng chat --- */
+.message-container {
+    -fx-alignment: TOP_LEFT;
+    -fx-spacing: 10px;
+}
+.chat-bubble {
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 15px;
+    -fx-max-width: 70%;
+    -fx-wrap-text: true;
+    -fx-font-size: 14px;
+}
+.bubble-sent {
+    -fx-background-color: #C9E4FF;
+    -fx-text-fill: black;
+    -fx-background-radius: 15px 15px 0 15px;
+}
+.bubble-received {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: black;
+    -fx-background-radius: 15px 15px 15px 0;
+}
+.message-status {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+    -fx-padding: 2px 5px 0 0;
+}
+
+/* --- Bong bóng tệp tin --- */
+.file-bubble {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-max-width: 300px;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-background-color 0.2s ease-in-out;
+}
+.file-bubble:hover {
+    -fx-background-color: #F9F9F9;
+}
+.file-bubble-icon {
+    -fx-background-color: #E4ECF8;
+    -fx-padding: 8px;
+    -fx-background-radius: 8px;
+}
+.file-bubble-icon .svg-path {
+    -fx-fill: #005AE0;
+}
+.file-info .label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.file-info .file-size {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+}
+
+/* --- Khung nhập liệu --- */
+.input-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 10px 15px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px 0 0 0;
+}
+.chat-input {
+    -fx-background-color: #F0F2F5;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-width: 0;
+    -fx-padding: 8px 15px;
+    -fx-font-size: 14px;
+}
+.send-button {
+    -fx-background-color: #0068FF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 15px;
+    -fx-font-size: 14px;
+    /* NÂNG CẤP: Thêm hiệu ứng chuyển động */
+    -fx-transition: -fx-background-color 0.2s ease-in-out;
+}
+.send-button:hover {
+    -fx-background-color: #005AE0;
+}
